@@ -30,6 +30,8 @@ cd leadzone-creative-system
 npm install
 ```
 
+**On Windows (PowerShell):** if `npm install` fails with "running scripts is disabled on this system", use `npm.cmd install` and `npm.cmd run audit` instead. This is PowerShell's default script policy, not a problem with npm; there is no need to change the policy. If `claude` is "not recognized" after installing Claude Code, add `%USERPROFILE%\.local\bin` to your user PATH and open a new terminal. Use Windows Terminal rather than the old PowerShell window: pasting multi-line text works there.
+
 **1. Audit the demo site** to see what a passing report looks like:
 
 ```bash

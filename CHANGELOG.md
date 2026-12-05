@@ -17,4 +17,5 @@ First public version.
 - CI: unit tests, plugin validation, audits of the demo site, the gallery and a scaffolded site.
 - Placeholder detection for English and Polish copy, with ambiguous Polish words reported only in placeholder form, and `content.ignorePhrases` to allow phrases on purpose.
 - Node.js version check with a clear message (22.22+ on the 22 line, or 24.8+).
+- Windows notes in the quickstart (PowerShell script policy, PATH for Claude Code). The plugin was tested by hand on Windows with Claude Code 2.1.337: brief, build and audit skills.
 - Report layout: verdict first, summary by check and by page, errors and warnings in separate sections.
