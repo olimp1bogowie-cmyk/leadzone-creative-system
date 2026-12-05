@@ -1,0 +1,53 @@
+/* Testimonials: real customer quotes. Semantic figure/blockquote/figcaption. */
+.testimonials {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-m);
+  height: 100%;
+  padding: var(--space-m);
+  background: var(--color-bg);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
+
+.testimonial__quote {
+  position: relative;
+  padding-top: var(--space-m);
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  color: var(--color-heading);
+}
+
+.testimonial__quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.2em;
+  left: -0.05em;
+  font-family: Georgia, serif;
+  font-size: 3em;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.testimonial__author {
+  display: grid;
+  gap: 0.1em;
+}
+
+.testimonial__name {
+  font-weight: var(--weight-bold);
+}
+
+.testimonial__meta {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}

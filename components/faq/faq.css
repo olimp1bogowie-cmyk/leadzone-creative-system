@@ -1,0 +1,48 @@
+/* FAQ: native <details>/<summary>. Works without JavaScript and with the keyboard.
+   name="faq" on each <details> makes it an exclusive accordion in browsers that support it. */
+.faq {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.faq__item {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.faq__question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--tap-target);
+  padding-block: var(--space-s);
+  font-weight: var(--weight-bold);
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  color: var(--color-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  content: "";
+  flex: none;
+  width: 0.65em;
+  height: 0.65em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.faq__item[open] .faq__question::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.faq__answer {
+  padding-bottom: var(--space-m);
+  color: var(--color-text-muted);
+}

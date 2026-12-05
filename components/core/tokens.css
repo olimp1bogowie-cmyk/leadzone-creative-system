@@ -1,0 +1,123 @@
+/*
+ * Design tokens: the only place where raw values live.
+ * Components use semantic tokens (--color-text, --space-m), never primitives
+ * (--gray-900) or hard-coded values. Rebrand a site by editing this file.
+ * Docs: docs/design-system/tokens.md
+ */
+:root {
+  /* ---------- Primitive palette (do not use directly in components) ---------- */
+  --gray-0: #ffffff;
+  --gray-50: #f6f6f4;
+  --gray-100: #ebebe7;
+  --gray-200: #d9d9d3;
+  --gray-400: #9a9a91;
+  --gray-600: #5c5c55;
+  --gray-800: #2b2b27;
+  --gray-900: #171715;
+
+  --brand-50: #eef4ff;
+  --brand-100: #d9e6ff;
+  --brand-500: #2f5fd0;
+  --brand-600: #244bb0;
+  --brand-700: #1c3b8a;
+
+  --accent-400: #f2b544;
+
+  --red-600: #b42318;
+  --green-700: #1f7a3d;
+
+  /* ---------- Semantic colors (use these) ---------- */
+  --color-bg: var(--gray-0);
+  --color-surface: var(--gray-50);
+  --color-surface-strong: var(--gray-100);
+  --color-border: var(--gray-200);
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600); /* 6.7:1 on --color-bg, 6.2:1 on --color-surface */
+  --color-heading: var(--gray-900);
+  --color-primary: var(--brand-600); /* 7.7:1 on white: safe for text and buttons */
+  --color-primary-hover: var(--brand-700);
+  --color-on-primary: var(--gray-0);
+  --color-primary-soft: var(--brand-50);
+  --color-accent: var(--accent-400); /* decorative only: fails contrast as text on white */
+  --color-inverse-bg: var(--gray-900);
+  --color-inverse-text: var(--gray-50);
+  --color-inverse-muted: var(--gray-400);
+  --color-focus: var(--brand-500);
+  --color-danger: var(--red-600);
+  --color-success: var(--green-700);
+
+  /* ---------- Typography ---------- */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Fluid type scale: min at 360px viewport, max at 1280px. Ratio ~1.2 -> ~1.25. */
+  --step--1: clamp(0.83rem, 0.81rem + 0.1vw, 0.89rem);
+  --step-0: clamp(1rem, 0.97rem + 0.13vw, 1.13rem);
+  --step-1: clamp(1.2rem, 1.14rem + 0.26vw, 1.41rem);
+  --step-2: clamp(1.44rem, 1.33rem + 0.47vw, 1.76rem);
+  --step-3: clamp(1.73rem, 1.54rem + 0.81vw, 2.2rem);
+  --step-4: clamp(2.07rem, 1.76rem + 1.33vw, 2.75rem);
+  --step-5: clamp(2.49rem, 1.99rem + 2.13vw, 3.43rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --tracking-tight: -0.02em;
+  --measure: 65ch; /* comfortable line length for body text */
+
+  /* ---------- Space (fluid, same min/max viewports as type) ---------- */
+  --space-3xs: clamp(0.25rem, 0.24rem + 0.07vw, 0.31rem);
+  --space-2xs: clamp(0.5rem, 0.48rem + 0.1vw, 0.56rem);
+  --space-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.81rem);
+  --space-s: clamp(1rem, 0.97rem + 0.13vw, 1.13rem);
+  --space-m: clamp(1.5rem, 1.46rem + 0.2vw, 1.69rem);
+  --space-l: clamp(2rem, 1.94rem + 0.26vw, 2.25rem);
+  --space-xl: clamp(3rem, 2.91rem + 0.39vw, 3.38rem);
+  --space-2xl: clamp(4rem, 3.5rem + 2.2vw, 6rem);
+  --space-3xl: clamp(6rem, 5rem + 4.3vw, 9rem);
+
+  /* ---------- Layout ---------- */
+  --container-max: 72rem;
+  --container-narrow: 46rem;
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+  --header-height: 4.25rem;
+
+  /* ---------- Shape and depth ---------- */
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1.25rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-s: 0 1px 2px rgb(23 23 21 / 0.06), 0 1px 3px rgb(23 23 21 / 0.08);
+  --shadow-m: 0 4px 12px rgb(23 23 21 / 0.08), 0 2px 4px rgb(23 23 21 / 0.06);
+  --shadow-l: 0 18px 40px rgb(23 23 21 / 0.12);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Layers ---------- */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-toast: 300;
+
+  /* ---------- Interaction ---------- */
+  --tap-target: 44px; /* WCAG 2.5.5 AAA / platform guidelines; AA minimum is 24px */
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

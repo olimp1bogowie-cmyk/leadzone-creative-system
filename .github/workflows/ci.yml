@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # 22.22 is the oldest supported version (see engines in package.json and tools/lib/node-version.mjs).
+    name: Unit tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22.22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Component gallery is up to date
+        run: node tools/build-gallery.mjs --check
+
+  plugin:
+    name: Validate Claude Code plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes @anthropic-ai/claude-code plugin validate . --strict
+
+  audit:
+    name: Audit demo site, gallery and a scaffolded site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Demo site (strict)
+        run: node tools/audit.mjs examples/demo-site --strict --out reports/demo-site
+      - name: Component gallery
+        run: node tools/audit.mjs components --out reports/components
+      - name: Freshly scaffolded site
+        run: |
+          node tools/new-site.mjs "$RUNNER_TEMP/new-site" --name "CI Test Business" --sections hero,feature-grid,steps,pricing,testimonials,faq,contact-form
+          node tools/audit.mjs "$RUNNER_TEMP/new-site" --out reports/new-site
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: reports/

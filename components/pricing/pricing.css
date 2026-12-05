@@ -1,0 +1,97 @@
+/* Pricing: 2-4 plans. The featured plan is highlighted with a border and badge, not only color. */
+.pricing {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: stretch;
+  padding: 0;
+  list-style: none;
+}
+
+.pricing__plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-l) var(--space-m) var(--space-m);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-l);
+}
+
+.pricing__plan--featured {
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-l);
+}
+
+.pricing__badge {
+  position: absolute;
+  top: 0;
+  left: var(--space-m);
+  transform: translateY(-50%);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--step--1);
+  font-weight: var(--weight-bold);
+}
+
+.pricing__name {
+  font-size: var(--step-1);
+}
+
+.pricing__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+}
+
+.pricing__amount {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  line-height: 1.1;
+}
+
+.pricing__unit,
+.pricing__summary {
+  color: var(--color-text-muted);
+}
+
+.pricing__features {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) 0 0;
+  margin-bottom: var(--space-s);
+  border-top: var(--border-width) solid var(--color-border);
+  list-style: none;
+}
+
+.pricing__features li {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.pricing__features li::before {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.25em;
+  background: var(--color-primary);
+  /* Check mark drawn with a mask so it follows the token color. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.pricing__cta {
+  margin-top: auto;
+}
+
+.pricing__note {
+  margin-top: var(--space-m);
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}

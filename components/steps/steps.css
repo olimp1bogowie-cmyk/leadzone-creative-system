@@ -1,0 +1,36 @@
+/* Steps: numbered process. Numbers come from a CSS counter, so the <ol> stays semantic. */
+.steps {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps__item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2xs);
+  counter-increment: step;
+}
+
+.steps__item::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: var(--color-primary);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 2px solid var(--color-primary);
+  margin-bottom: var(--space-2xs);
+}
+
+.steps__title {
+  font-size: var(--step-1);
+}
+
+.steps__item p {
+  color: var(--color-text-muted);
+}

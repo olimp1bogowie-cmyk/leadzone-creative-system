@@ -1,0 +1,5 @@
+{
+  "noindexPages": ["index.html"],
+  "ignore": ["core", "site-header", "hero", "feature-grid", "steps", "pricing", "testimonials", "faq", "contact-form", "site-footer"],
+  "seo": { "requireSitemap": false, "requireRobots": false, "requireOpenGraph": false }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} | {{tagline}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{url}}/">
+  <meta property="og:title" content="{{name}} | {{tagline}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{url}}/og-image.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{jsonName}},
+    "url": "{{url}}/"
+  }
+  </script>
+</head>
+<body>
+{{header}}
+  <main id="main">
+{{sections}}
+  </main>
+{{footer}}
+</body>
+</html>

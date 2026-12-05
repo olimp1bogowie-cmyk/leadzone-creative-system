@@ -1,0 +1,4 @@
+node_modules/
+.lz-audit/
+*.log
+.DS_Store

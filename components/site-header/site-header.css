@@ -1,0 +1,144 @@
+/* Site header: sticky bar, brand, navigation, mobile menu. Requires site-header.js for the toggle. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-height: var(--header-height);
+  padding-block: var(--space-3xs);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--tap-target);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--step-1);
+  text-decoration: none;
+}
+
+.site-header__logo {
+  color: var(--color-primary);
+  flex: none;
+}
+
+.site-header__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-s);
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-header__list a:hover,
+.site-header__list a[aria-current="page"] {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-m);
+}
+
+/* The toggle and the collapsed menu only apply when <html> has the "js" class, set by a one-line
+   inline script in <head> before first paint (no layout shift). Without JS the nav simply wraps. */
+.site-header__toggle {
+  display: none;
+}
+
+@media (max-width: 47.99em) {
+  .js .site-header__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    padding: 0;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-s);
+    background: var(--color-bg);
+    cursor: pointer;
+  }
+
+  .site-header__toggle-bars,
+  .site-header__toggle-bars::before,
+  .site-header__toggle-bars::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast);
+  }
+
+  .site-header__toggle-bars {
+    position: relative;
+  }
+
+  .site-header__toggle-bars::before,
+  .site-header__toggle-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .site-header__toggle-bars::before {
+    top: -6px;
+  }
+
+  .site-header__toggle-bars::after {
+    top: 6px;
+  }
+
+  [aria-expanded="true"] .site-header__toggle-bars {
+    background: transparent;
+  }
+
+  [aria-expanded="true"] .site-header__toggle-bars::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  [aria-expanded="true"] .site-header__toggle-bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .js .site-header__nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: var(--space-xs) var(--space-s);
+  }
+
+  .js .site-header__nav.is-open {
+    display: flex;
+  }
+
+  .js .site-header__list {
+    flex-direction: column;
+  }
+}

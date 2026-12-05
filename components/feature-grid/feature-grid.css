@@ -1,0 +1,35 @@
+/* Feature grid: list of services or benefits as cards. Uses .grid-auto from base.css. */
+.feature-grid {
+  --grid-min: 15rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  padding: var(--space-m);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-m);
+}
+
+.section--surface .feature-card {
+  border-color: transparent;
+  box-shadow: var(--shadow-s);
+}
+
+.feature-card__icon {
+  color: var(--color-primary);
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.feature-card__title {
+  font-size: var(--step-1);
+}
+
+.feature-card p {
+  color: var(--color-text-muted);
+}

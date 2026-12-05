@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in the tools, components or plugin does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Relevant output
+      description: Error messages or the relevant part of .lz-audit/report.md. Remove anything private.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node.js version, Chrome version, Claude Code version if you used the plugin.
+    validations:
+      required: true

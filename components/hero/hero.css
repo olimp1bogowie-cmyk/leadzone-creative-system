@@ -1,0 +1,67 @@
+/* Hero: first screen. Two columns on wide screens, media below content on small ones. */
+.hero {
+  padding-block: var(--space-2xl) var(--space-xl);
+  overflow: clip;
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 56em) {
+  .hero__inner {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.hero__inner > * {
+  min-width: 0; /* let grid items shrink below their content width */
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.hero__title {
+  max-width: 18ch;
+}
+
+.hero__actions {
+  margin-top: var(--space-2xs);
+}
+
+.hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  padding: 0;
+  margin-top: var(--space-xs);
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+
+.hero__points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+}
+
+.hero__points li::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex: none;
+}
+
+.hero__media img,
+.hero__media svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-l);
+}

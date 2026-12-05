@@ -1,0 +1,15 @@
+{
+  "name": "leadzone-creative-system",
+  "description": "Website building workflow and quality gate for Claude Code.",
+  "owner": {
+    "name": "olimp1bogowie-cmyk",
+    "url": "https://github.com/olimp1bogowie-cmyk"
+  },
+  "plugins": [
+    {
+      "name": "lz-site",
+      "source": "./",
+      "description": "Brief, design tokens, build from tested components, automated audit and launch checklist for static websites."
+    }
+  ]
+}

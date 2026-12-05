@@ -1,0 +1,14 @@
+{
+  "name": "lz-site",
+  "displayName": "Leadzone Creative System",
+  "version": "0.1.0",
+  "description": "Workflow for building professional static websites with Claude Code: brief, design tokens, build from tested components, automated quality gate (HTML, SEO, links, responsive, WCAG, Lighthouse) and launch checklist.",
+  "author": {
+    "name": "olimp1bogowie-cmyk",
+    "url": "https://github.com/olimp1bogowie-cmyk"
+  },
+  "homepage": "https://github.com/olimp1bogowie-cmyk/leadzone-creative-system",
+  "repository": "https://github.com/olimp1bogowie-cmyk/leadzone-creative-system",
+  "license": "MIT",
+  "keywords": ["website", "static-site", "design-system", "accessibility", "seo", "lighthouse", "quality-gate"]
+}
